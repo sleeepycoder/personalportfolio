@@ -1,5 +1,4 @@
 import { type FormEvent, useState } from 'react';
-import { supabase } from '@/lib/supabase';
 import {
   ArrowDownRight,
   ArrowRight,
@@ -202,16 +201,16 @@ function App() {
     event.preventDefault();
     const form = event.currentTarget;
     const formData = new FormData(form);
-    const name = String(formData.get('name') ?? '').trim();
-    const email = String(formData.get('email') ?? '').trim();
-    const brief = String(formData.get('brief') ?? '').trim();
 
     setSubmitStatus('submitting');
-    const { error } = await supabase
-      .from('contact_submissions')
-      .insert({ name, email, brief });
-
-    if (error) {
+    try {
+      const response = await fetch('/__forms.html', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(formData as unknown as Record<string, string>).toString(),
+      });
+      if (!response.ok) throw new Error(`Form submission failed with status ${response.status}`);
+    } catch (error) {
       console.error('contact submission failed', error);
       setSubmitStatus('error');
       return;
@@ -366,7 +365,9 @@ function App() {
         <section className="contact-section section-wrap" id="contact">
           <div className="contact-card">
             <div className="contact-copy"><div className="eyebrow light"><span className="eyebrow-line" /> Have a release to protect?</div><h2>Let’s make your<br /><em>next release stronger.</em></h2><p>Share a little about what you’re building, where quality feels hardest, or what you want to automate next.</p><div className="contact-links"><a href="mailto:pankajschauhan0592@gmail.com"><Mail size={16} /> pankajschauhan0592@gmail.com</a><a href="https://www.linkedin.com/in/pankaj-s-chauhan" target="_blank" rel="noreferrer"><Linkedin size={16} /> LinkedIn profile <ExternalLink size={13} /></a></div></div>
-            <form className="contact-form" onSubmit={handleSubmit}>
+            <form className="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" onSubmit={handleSubmit}>
+              <input type="hidden" name="form-name" value="contact" />
+              <p hidden><label>Don’t fill this out: <input name="bot-field" /></label></p>
               <label htmlFor="name">Your name</label>
               <input id="name" name="name" type="text" placeholder="Jane Smith" required />
               <label htmlFor="email">Your email</label>
