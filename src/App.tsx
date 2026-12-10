@@ -249,13 +249,13 @@ function App() {
     <div className="site-shell">
       <a className="skip-link" href="#main-content">Skip to content</a>
       <div className="topline">
-        <span>Senior QA Automation Engineer</span>
-        <span className="topline-location"><CircleDot size={12} /> Noida, India · Available remotely</span>
+        <span>QA automation / test strategy / release confidence</span>
+        <span className="topline-location"><CircleDot size={12} /> Noida, India · Remote ready</span>
       </div>
 
       <header className="site-header" id="top">
         <a className="brand" href="#top" aria-label="Pankaj Singh Chauhan home">
-          <span className="brand-mark"><Sparkles size={17} /></span>
+          <span className="brand-mark brand-mark-qa">QA</span>
           <span>Pankaj Singh Chauhan</span>
         </a>
         <button
@@ -278,7 +278,7 @@ function App() {
       <main id="main-content">
         <section className="hero section-wrap">
           <div className="hero-copy">
-            <div className="eyebrow"><span className="eyebrow-line" /> QA automation, without the guesswork</div>
+            <div className="eyebrow"><span className="eyebrow-line" /> Quality engineering for release confidence</div>
             <h1>I make releases<br /><em>feel predictable.</em></h1>
             <p className="hero-lede">I help product teams find risk earlier, automate what matters, and ship with confidence.</p>
             <p className="hero-support">Senior QA Automation Engineer with 5+ years across financial services, e-commerce, and healthcare platforms. From the first test scenario to the last release report, I build quality systems teams can rely on.</p>
@@ -292,9 +292,9 @@ function App() {
             <div className="visual-orbit orbit-one" />
             <div className="visual-orbit orbit-two" />
             <div className="dashboard-card">
-              <div className="dashboard-top"><span className="status-dot" /> release / 2.8.4 <span className="dashboard-dim">●●●</span></div>
-              <div className="dashboard-title">Quality signal</div>
-              <div className="dashboard-score"><strong>98.4</strong><span>/ 100<br /><small>confidence score</small></span></div>
+              <div className="dashboard-top"><span className="status-dot" /> test run / release gate <span className="dashboard-dim">RUNNING</span></div>
+              <div className="dashboard-title">Regression status</div>
+              <div className="dashboard-score"><strong>PASS</strong><span>3 / 3<br /><small>quality gates</small></span></div>
               <div className="signal-bars"><span /><span /><span /><span /><span /><span /><span /><span /><span /></div>
               <div className="dashboard-rule" />
               <div className="check-row"><CheckCircle2 size={15} /><span>Smoke suite</span><b>passed</b></div>

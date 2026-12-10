@@ -8,42 +8,35 @@
 
 ## Brand personality & voice
 
-- Professional, outcome-focused, confidence-driven
-- Emphasizes "release confidence" and quality assurance value
-- Sells results and proof rather than listing duties
+- Professional, outcome-focused, confidence-driven; sells results and proof rather than duties
+- Voice now leans into QA engineering identity: test runs, quality gates, release signals
 
 ## Visual design & UX direction
 
-- Color system: professional navy, lime accent, neutral base
-- Sections: hero, services, technical skills, "What I bring" strengths, selected experience/case studies, working process, contact
-- Technical skills section: six responsive card groups — Programming languages; UI and functional testing; API and test design; CI/CD and reporting; Cloud and delivery; Methods and architecture
-- Skills highlighted: JavaScript, TypeScript, Cypress, Selenium, WebdriverIO, Postman, Jenkins, CircleCI, AWS, Docker, Jira, Page Object Model, Agile, TDD, BDD, reporting
-- Services highlighted: UI automation, API testing, CI/CD quality
-- "What I bring" includes: test strategy, framework modernization, team enablement (plus resume-backed detail: risk-based planning, Selenium-to-Cypress migration, Page Object Model, defect triage, code reviews, mentoring)
-- Selected experience ordering: Cisco Control Center first (current engagement), Gresham second (ended September), then Wayfair, Direct Shifts
-- Cisco Control Center featured: Selenium-to-Cypress migration and Jenkins build error resolution during migration
-- Responsive layout with working mobile menu/navigation
-- Contact form shows saving state, success message, or direct email fallback (pre-filled mailto with visitor name and project brief)
-- Production-quality, non-cookie-cutter aesthetic per global instructions
+- "QA control room" aesthetic redesign (latest direction): technical, control-dashboard feel rather than generic engineering portfolio
+- Color system: professional navy, lime accent, neutral base; status colors used for pass/regression/release signals
+- Header uses QA-focused language; brand mark labeled "QA"
+- Hero features a live-looking test-run dashboard: regression status, quality gates, release signals
+- Subtle grid background; card styling reinforces dashboard/control-room feel
+- Sections: hero dashboard, services, technical skills, "What I bring" strengths, selected experience/case studies, working process, contact
+- Technical skills: six responsive card groups (Programming languages; UI and functional testing; API and test design; CI/CD and reporting; Cloud and delivery; Methods and architecture) sourced from resume skill keywords
+- Services: UI automation, API testing, CI/CD quality
+- Experience ordering: Cisco Control Center first (current engagement; Selenium-to-Cypress migration, Jenkins build error resolution), Gresham second ("ended September"), then Wayfair, Direct Shifts
+- Responsive layout with working mobile menu; production-quality, non-cookie-cutter aesthetic per global instructions
 
 ## Decisions, constraints & rationale
 
-- Built on vite-react starter; JSX + Tailwind CSS + Lucide React icons (per `.bolt/prompt`)
-- Uses `@/` path alias for imports (per `.bolt/prompt`)
-- Enquiry form persists submissions to Supabase (name, email, project brief); keeps email fallback if save fails
-- Supabase security: public submit-only access; no public read, edit, or delete of saved enquiries; column-level submit permissions on the three form fields
-- Dual contact path rationale: DB persistence plus mailto fallback to avoid losing leads on failure
-- Cisco Control Center positioned first (current engagement); Gresham retained with "ended September" label
-- Skills section added with navigation entry; section data sourced from resume skill keywords grouped into six categories
-- Build, type, and lint checks pass; unused icon imports cleaned; mobile navigation verified functional
-- Email notification: Resend chosen as provider; secure server-side alert flow, must not expose visitor data publicly
-- Owner notification destination confirmed: `pankajschauhan0592@gmail.com`
-- Blocker: no Resend API key connected yet; implementation paused until connection is enabled
+- vite-react starter; JSX + Tailwind + Lucide React icons (per `.bolt/prompt`); `@/` path alias
+- Enquiry form persists to Supabase (name, email, project brief); mailto fallback (pre-filled with visitor name and project brief) if save fails
+- Supabase: public submit-only access, column-level permissions; no public read/edit/delete
+- Contact form shows saving state, success message, or fallback
+- Resend chosen for owner email alerts, server-side only to protect visitor data; destination `pankajschauhan0592@gmail.com`; implementation paused awaiting Resend API key connection
+- QA control-room redesign applied to visible layer only; content, structure, and contact flow kept intact
+- Build, type, and lint checks pass; unused icon imports cleaned
 
 ## Open questions & assumptions
 
-- Resume details were used as source of truth for experience, services, skills, and "What I bring" strengths
-- No admin/dashboard for viewing saved enquiries yet — owner-side retrieval flow not requested
-- LinkedIn and email assumed to be preferred contact channels alongside DB-captured enquiries
-- Freelance platform-specific tailoring not yet requested
-- Awaiting Resend API key connection before completing the enquiry notification flow
+- Resume is source of truth for experience, services, skills, strengths
+- No admin/dashboard for viewing saved enquiries yet
+- LinkedIn and email assumed preferred channels alongside DB-captured enquiries
+- Awaiting Resend API key connection before completing notification flow
