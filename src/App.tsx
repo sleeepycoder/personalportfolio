@@ -1,4 +1,4 @@
-import { type FormEvent, useState } from 'react';
+import { type FormEvent, useEffect, useState } from 'react';
 import {
   ArrowDownRight,
   ArrowRight,
@@ -196,6 +196,31 @@ type SubmitStatus = 'idle' | 'submitting' | 'success' | 'error';
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<SubmitStatus>('idle');
+  const [activeSection, setActiveSection] = useState('');
+
+  useEffect(() => {
+    const revealTargets = document.querySelectorAll('.section-heading, .capability-card, .skill-group, .project-card, .process-step, .approach-intro, .contact-card, .proof-strip');
+    revealTargets.forEach((el) => el.classList.add('reveal'));
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealTargets.forEach((el) => revealObserver.observe(el));
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => { if (entry.isIntersecting) setActiveSection(`#${entry.target.id}`); });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    navItems.forEach((item) => {
+      const section = document.querySelector(item.href);
+      if (section) sectionObserver.observe(section);
+    });
+
+    return () => { revealObserver.disconnect(); sectionObserver.disconnect(); };
+  }, []);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -222,12 +247,13 @@ function App() {
 
   return (
     <div className="site-shell">
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <div className="topline">
         <span>Senior QA Automation Engineer</span>
         <span className="topline-location"><CircleDot size={12} /> Noida, India · Available remotely</span>
       </div>
 
-      <header className="site-header">
+      <header className="site-header" id="top">
         <a className="brand" href="#top" aria-label="Pankaj Singh Chauhan home">
           <span className="brand-mark"><Sparkles size={17} /></span>
           <span>Pankaj Singh Chauhan</span>
@@ -243,13 +269,13 @@ function App() {
         </button>
         <nav className={menuOpen ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">
           {navItems.map((item) => (
-            <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}</a>
+            <a key={item.href} href={item.href} className={activeSection === item.href ? 'is-active' : undefined} aria-current={activeSection === item.href ? 'true' : undefined} onClick={() => setMenuOpen(false)}>{item.label}</a>
           ))}
           <a className="nav-cta" href="#contact" onClick={() => setMenuOpen(false)}>Start a conversation <ArrowUpRight /></a>
         </nav>
       </header>
 
-      <main id="top">
+      <main id="main-content">
         <section className="hero section-wrap">
           <div className="hero-copy">
             <div className="eyebrow"><span className="eyebrow-line" /> QA automation, without the guesswork</div>
@@ -383,7 +409,7 @@ function App() {
         </section>
       </main>
 
-      <footer className="site-footer section-wrap"><div className="footer-brand"><span className="brand-mark"><Sparkles size={15} /></span><span>Pankaj Singh Chauhan</span></div><span>Senior QA Automation Engineer · Noida, India</span><div className="footer-socials"><a href="mailto:pankajschauhan0592@gmail.com" aria-label="Email Pankaj"><Mail size={17} /></a><a href="https://www.linkedin.com/in/pankaj-s-chauhan" target="_blank" rel="noreferrer" aria-label="Pankaj on LinkedIn"><Linkedin size={17} /></a></div></footer>
+      <footer className="site-footer section-wrap"><div className="footer-brand"><span className="brand-mark"><Sparkles size={15} /></span><span>Pankaj Singh Chauhan</span></div><span>Senior QA Automation Engineer · Noida, India · © {new Date().getFullYear()}</span><div className="footer-socials"><a href="mailto:pankajschauhan0592@gmail.com" aria-label="Email Pankaj"><Mail size={17} /></a><a href="https://www.linkedin.com/in/pankaj-s-chauhan" target="_blank" rel="noreferrer" aria-label="Pankaj on LinkedIn"><Linkedin size={17} /></a></div></footer>
     </div>
   );
 }
