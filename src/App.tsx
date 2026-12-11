@@ -2,6 +2,7 @@ import { type FormEvent, useEffect, useState } from 'react';
 import {
   ArrowDownRight,
   ArrowRight,
+  Building2,
   Check,
   CheckCircle2,
   ChevronRight,
@@ -362,6 +363,12 @@ function App() {
             <div className="section-heading work-heading">
               <div><div className="eyebrow light"><span className="eyebrow-line" /> Selected experience</div><h2>Real products.<br /><em>Real-world complexity.</em></h2></div>
               <p>Every project below sharpened the same belief: quality should be a product advantage, not a final-stage checkpoint.</p>
+            </div>
+            <div className="employer-bar">
+              <div className="employer-icon"><Building2 size={18} /></div>
+              <div className="employer-copy"><span>Payroll employer</span><strong>Talentfox HR Solutions</strong></div>
+              <div className="employer-status"><span className="employer-dot" /> QA automation engagements</div>
+              <span className="employer-id">EMPLOYER / 01</span>
             </div>
             <div className="project-list">
               {projects.map((project) => <article className={`project-card accent-${project.accent}`} key={project.id}>
