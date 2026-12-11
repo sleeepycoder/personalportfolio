@@ -24,6 +24,7 @@
 - Services: UI automation, API testing, CI/CD quality
 - Experience ordering: Cisco Control Center first (current engagement; Selenium-to-Cypress migration, Jenkins build error resolution), Gresham second ("ended September"), then Wayfair, Direct Shifts
 - Responsive layout with working mobile menu; production-quality, non-cookie-cutter aesthetic per global instructions
+- Social share thumbnail: custom 1200×630 SVG-rendered image in control-room style (QA branding, lime accents, headline "Quality engineering for release confidence", mini test-run dashboard, services list, "Noida, India · Remote availability"); wired into page metadata replacing generic Bolt placeholder; simplified palette to bright white/lime and larger labels because preview renderers muddy small gray text
 
 ## Decisions, constraints & rationale
 
@@ -35,6 +36,7 @@
 - Contact form shows saving state, success message, or fallback
 - Resend chosen for owner email alerts, server-side only to protect visitor data; destination `pankajschauhan0592@gmail.com`; implementation paused awaiting Resend API key connection
 - Control-room redesign and test-runner styling applied to visible layer only; content, structure, and contact flow kept intact
+- Thumbnail produced via hand-crafted SVG rendered with ImageMagick (system-font constraints: no letter-spacing attribute, bright colors for contrast); duplicate card declarations removed from metadata
 - Build, lint, and type checks pass (typecheck via project's own script); unused icon imports cleaned
 
 ## Open questions & assumptions
