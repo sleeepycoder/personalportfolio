@@ -375,7 +375,7 @@ function App() {
                 <div className="project-index">{project.id}</div>
                 <div className="project-main">
                   <div className="project-category">{project.category}</div>
-                  <h3>{project.title}</h3>
+                  {project.title && <h3>{project.title}</h3>}
                   <div className="project-client">{project.client}</div>
                   <p>{project.summary}</p>
                   <div className="project-outcome"><span>Focus</span>{project.outcome}</div>
