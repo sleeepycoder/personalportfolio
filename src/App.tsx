@@ -131,7 +131,7 @@ const projects = [
   {
     id: '01',
     category: 'Current engagement · Test modernization',
-    title: 'Cisco Control Center',
+    title: '',
     client: 'Cisco · Currently working',
     summary:
       'Modernizing an existing Selenium automation suite by migrating critical coverage to Cypress and helping resolve Jenkins build errors during the transition.',
