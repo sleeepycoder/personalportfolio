@@ -2,7 +2,6 @@ import { type FormEvent, useEffect, useState } from 'react';
 import {
   ArrowDownRight,
   ArrowRight,
-  Building2,
   Check,
   CheckCircle2,
   ChevronRight,
@@ -130,47 +129,13 @@ const skillGroups = [
 const projects = [
   {
     id: '01',
-    category: 'Current engagement · Test modernization',
-    title: '',
+    category: 'Current client · Test modernization',
     client: 'Cisco · Currently working',
     summary:
       'Modernizing an existing Selenium automation suite by migrating critical coverage to Cypress and helping resolve Jenkins build errors during the transition.',
     outcome: 'Selenium → Cypress migration + Jenkins CI recovery',
     tools: ['Selenium', 'Cypress', 'Jenkins', 'JavaScript'],
     accent: 'blue',
-  },
-  {
-    id: '02',
-    category: 'Financial services · Ended Sep',
-    title: 'Control Studio',
-    client: 'Gresham · Freshworks',
-    summary:
-      'An enterprise financial web application where compliant, audit-ready releases are non-negotiable.',
-    outcome: 'Framework ownership + release quality gates',
-    tools: ['Cypress', 'TypeScript', 'CircleCI', 'Postman'],
-    accent: 'gold',
-  },
-  {
-    id: '03',
-    category: 'E-commerce',
-    title: 'Wayfair marketplace',
-    client: 'Wayfair',
-    summary:
-      'High-volume ordering, supplier onboarding, catalog, and pricing workflows across five branded storefronts.',
-    outcome: 'UI + API coverage across complex commerce flows',
-    tools: ['Cypress', 'JavaScript', 'Postman', 'AWS'],
-    accent: 'blue',
-  },
-  {
-    id: '04',
-    category: 'Healthcare staffing',
-    title: 'Direct Shifts',
-    client: 'Direct Shifts',
-    summary:
-      'A staffing platform connecting healthcare professionals with contract, permanent, per-diem, and travel roles.',
-    outcome: 'Regression stability with Page Object Model',
-    tools: ['WebdriverIO', 'JavaScript', 'Jira', 'Git'],
-    accent: 'green',
   },
 ];
 
@@ -364,18 +329,11 @@ function App() {
               <div><div className="eyebrow light"><span className="eyebrow-line" /> Selected experience</div><h2>Real products.<br /><em>Real-world complexity.</em></h2></div>
               <p>Every project below sharpened the same belief: quality should be a product advantage, not a final-stage checkpoint.</p>
             </div>
-            <div className="employer-bar">
-              <div className="employer-icon"><Building2 size={18} /></div>
-              <div className="employer-copy"><span>Payroll employer</span><strong>Talentfox HR Solutions</strong></div>
-              <div className="employer-status"><span className="employer-dot" /> QA automation engagements</div>
-              <span className="employer-id">EMPLOYER / 01</span>
-            </div>
             <div className="project-list">
               {projects.map((project) => <article className={`project-card accent-${project.accent}`} key={project.id}>
                 <div className="project-index">{project.id}</div>
                 <div className="project-main">
                   <div className="project-category">{project.category}</div>
-                  <h3>{project.title}</h3>
                   <div className="project-client">{project.client}</div>
                   <p>{project.summary}</p>
                   <div className="project-outcome"><span>Focus</span>{project.outcome}</div>
